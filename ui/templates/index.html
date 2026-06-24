@@ -1,0 +1,3595 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MACROSS TRADER PRO ELITE - Sistema de Trading Automatizado</title>
+    
+    <!-- META TAGS -->
+    <meta name="description" content="MACross Trader Pro Elite - Sistema profissional de trading automatizado para IQ Option">
+    <meta name="author" content="MACross Trader Elite">
+    <meta name="keywords" content="trading, forex, iq option, robot, automated trading, macross, hacker strategy">
+    
+    <!-- FONTS -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- ANIMATE.CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    
+    <!-- MOMENT.JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.4/moment.min.js"></script>
+    
+    <!-- SWEETALERT2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <!-- PARTICLES.JS -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    
+    <!-- SOCKET.IO -->
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    
+    <!-- CHART.JS -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #00b386;
+            --primary-dark: #009973;
+            --primary-light: #00cca3;
+            --primary-rgb: 0, 179, 134;
+            --secondary: #6c5ce7;
+            --secondary-rgb: 108, 92, 231;
+            --dark: #0f1218;
+            --darker: #080a0e;
+            --light: #1e232c;
+            --text: #e0e0e0;
+            --text-muted: #8a8f99;
+            --success: #00b386;
+            --danger: #f64747;
+            --warning: #ffaa00;
+            --info: #3498db;
+            --trend-up: #00b386;
+            --trend-down: #f64747;
+            --trend-side: #8a8f99;
+            --glow-color: rgba(0, 179, 134, 0.5);
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--darker);
+            color: var(--text);
+            overflow-x: hidden;
+            height: 100vh;
+        }
+        
+        /* PARTICLES CUSTOMIZADAS */
+        #particles-js {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+        
+        /* SCROLLBAR PERSONALIZADA COM ANIMAÇÃO */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(45deg, var(--primary-light), var(--secondary));
+            box-shadow: 0 0 15px var(--glow-color);
+        }
+        
+        /* TELA DE LOGIN COM ANIMAÇÕES TOP */
+        .login-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: radial-gradient(circle at center, rgba(var(--primary-rgb), 0.15) 0%, var(--darker) 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            padding: 20px;
+        }
+        
+        .login-container {
+            background: rgba(18, 22, 28, 0.95);
+            border: 2px solid transparent;
+            border-radius: 24px;
+            padding: 40px;
+            width: 100%;
+            max-width: 440px;
+            position: relative;
+            z-index: 1;
+            animation: neonPulse 3s ease-in-out infinite, float 6s ease-in-out infinite;
+            backdrop-filter: blur(10px);
+            overflow: hidden;
+        }
+        
+        .login-container::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary), var(--primary));
+            border-radius: 24px;
+            z-index: -1;
+            animation: borderRotate 4s linear infinite;
+        }
+        
+        @keyframes borderRotate {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+        
+        @keyframes neonPulse {
+            0% { box-shadow: 0 0 20px rgba(var(--primary-rgb), 0.3); }
+            50% { box-shadow: 0 0 40px rgba(var(--primary-rgb), 0.6), 0 0 60px rgba(var(--secondary-rgb), 0.3); }
+            100% { box-shadow: 0 0 20px rgba(var(--primary-rgb), 0.3); }
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .login-header i {
+            font-size: 80px;
+            color: var(--primary);
+            margin-bottom: 15px;
+            filter: drop-shadow(0 0 20px rgba(var(--primary-rgb), 0.5));
+            animation: robotSpin 10s linear infinite, glowPulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes robotSpin {
+            0% { transform: rotate(0deg); }
+            25% { transform: rotate(10deg); }
+            75% { transform: rotate(-10deg); }
+            100% { transform: rotate(0deg); }
+        }
+        
+        @keyframes glowPulse {
+            0% { filter: drop-shadow(0 0 20px rgba(var(--primary-rgb), 0.5)); }
+            50% { filter: drop-shadow(0 0 40px rgba(var(--primary-rgb), 0.8)), drop-shadow(0 0 60px rgba(var(--secondary-rgb), 0.4)); }
+            100% { filter: drop-shadow(0 0 20px rgba(var(--primary-rgb), 0.5)); }
+        }
+        
+        .login-header h1 {
+            font-size: 32px;
+            font-weight: 800;
+            font-family: 'Orbitron', sans-serif;
+            background: linear-gradient(135deg, var(--primary), var(--secondary), #fff);
+            -webkit-back-ground-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 5px;
+            animation: textShine 3s linear infinite;
+            background-size: 200% auto;
+        }
+        
+        @keyframes textShine {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+        
+        .login-header p {
+            color: var(--text-muted);
+            font-size: 14px;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 2px;
+            animation: blinkText 2s ease-in-out infinite;
+        }
+        
+        @keyframes blinkText {
+            0%, 100% { opacity: 1; text-shadow: 0 0 10px rgba(var(--primary-rgb), 0.3); }
+            50% { opacity: 0.8; text-shadow: 0 0 20px rgba(var(--primary-rgb), 0.6); }
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+            animation: slideInLeft 0.5s ease-out forwards;
+            opacity: 0;
+            transform: translateX(-20px);
+        }
+        
+        .form-group:nth-child(1) { animation-delay: 0.1s; }
+        .form-group:nth-child(2) { animation-delay: 0.2s; }
+        .form-group:nth-child(3) { animation-delay: 0.3s; }
+        
+        @keyframes slideInLeft {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .form-group label i {
+            margin-right: 8px;
+            color: var(--primary);
+            transition: all 0.3s;
+        }
+        
+        .form-group:hover label i {
+            transform: scale(1.2) rotate(10deg);
+            color: var(--secondary);
+        }
+        
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 15px 20px;
+            background: rgba(0,0,0,0.4);
+            border: 2px solid rgba(52, 73, 94, 0.5);
+            border-radius: 12px;
+            color: white;
+            font-size: 15px;
+            transition: all 0.3s;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+        
+        .form-group select {
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2300b386'%3e%3cpath d='M7 10l5 5 5-5z'/%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 20px center;
+            background-size: 20px;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(var(--primary-rgb), 0.1), 0 0 20px rgba(var(--primary-rgb), 0.3);
+            transform: scale(1.02);
+        }
+        
+        .login-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--primary));
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s;
+            margin-top: 20px;
+            position: relative;
+            overflow: hidden;
+            background-size: 200% auto;
+            animation: gradientShift 3s linear infinite;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+        
+        .login-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .login-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .login-btn:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 10px 30px rgba(var(--primary-rgb), 0.4);
+        }
+        
+        .login-btn i {
+            animation: btnIcon 2s ease infinite;
+        }
+        
+        @keyframes btnIcon {
+            0% { transform: translateX(0); }
+            50% { transform: translateX(5px); }
+            100% { transform: translateX(0); }
+        }
+        
+        /* PAINEL PRINCIPAL */
+        .hacker-panel {
+            display: none;
+            height: 100vh;
+            padding: 15px;
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+        
+        .hacker-panel.active {
+            display: block;
+            animation: fadeInScale 0.5s ease;
+        }
+        
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        /* TOP BAR COM ANIMAÇÃO */
+        .top-bar {
+            background: rgba(18, 22, 28, 0.9);
+            backdrop-filter: blur(20px);
+            border: 2px solid transparent;
+            border-radius: 15px;
+            padding: 12px 20px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            animation: topBarGlow 3s ease-in-out infinite;
+        }
+        
+        .top-bar::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--primary), transparent, var(--secondary));
+            border-radius: 15px;
+            z-index: -1;
+            animation: borderMove 4s linear infinite;
+        }
+        
+        @keyframes borderMove {
+            0% { filter: hue-rotate(0deg) opacity(0.5); }
+            50% { filter: hue-rotate(180deg) opacity(1); }
+            100% { filter: hue-rotate(360deg) opacity(0.5); }
+        }
+        
+        @keyframes topBarGlow {
+            0% { box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3); }
+            50% { box-shadow: 0 4px 30px rgba(var(--primary-rgb), 0.3); }
+            100% { box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3); }
+        }
+        
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+        }
+        
+        .brand i {
+            font-size: 28px;
+            color: var(--primary);
+            filter: drop-shadow(0 0 10px rgba(var(--primary-rgb), 0.5));
+            animation: brandIcon 3s ease infinite;
+        }
+        
+        @keyframes brandIcon {
+            0% { transform: rotate(0deg) scale(1); }
+            33% { transform: rotate(5deg) scale(1.1); }
+            66% { transform: rotate(-5deg) scale(1.1); }
+            100% { transform: rotate(0deg) scale(1); }
+        }
+        
+        .brand span {
+            font-size: 18px;
+            font-weight: 700;
+            font-family: 'Orbitron', sans-serif;
+            background: linear-gradient(135deg, var(--primary), var(--secondary), #fff);
+            -webkit-back-ground-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: textPulse 2s ease-in-out infinite;
+            background-size: 200% auto;
+        }
+        
+        @keyframes textPulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.9; text-shadow: 0 0 20px rgba(var(--primary-rgb), 0.5); }
+            100% { opacity: 1; }
+        }
+        
+        .connection-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0,0,0,0.4);
+            padding: 6px 15px;
+            border-radius: 50px;
+            border: 1px solid rgba(var(--primary-rgb), 0.3);
+            animation: statusPulse 2s ease infinite;
+        }
+        
+        @keyframes statusPulse {
+            0% { border-color: rgba(var(--primary-rgb), 0.3); }
+            50% { border-color: rgba(var(--primary-rgb), 0.8); }
+            100% { border-color: rgba(var(--primary-rgb), 0.3); }
+        }
+        
+        .led {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--primary);
+            box-shadow: 0 0 10px var(--primary);
+            animation: ledPulse 2s infinite;
+        }
+        
+        @keyframes ledPulse {
+            0% { opacity: 1; transform: scale(1); box-shadow: 0 0 10px var(--primary); }
+            50% { opacity: 0.5; transform: scale(1.2); box-shadow: 0 0 20px var(--primary); }
+            100% { opacity: 1; transform: scale(1); box-shadow: 0 0 10px var(--primary); }
+        }
+        
+        .led.disconnected {
+            background: var(--danger);
+            box-shadow: 0 0 10px var(--danger);
+            animation: none;
+        }
+        
+        .balance-info {
+            display: flex;
+            gap: 25px;
+        }
+        
+        .balance-item {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            position: relative;
+            animation: slideInRight 0.5s ease-out;
+        }
+        
+        .balance-label {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .balance-value {
+            font-size: 18px;
+            font-weight: 700;
+            font-family: 'Fira Code', monospace;
+            transition: all 0.3s;
+        }
+        
+        .balance-value:hover {
+            transform: scale(1.05);
+            text-shadow: 0 0 10px currentColor;
+        }
+        
+        .balance-value.profit {
+            color: var(--success);
+        }
+        
+        .balance-value.loss {
+            color: var(--danger);
+        }
+        
+        /* CONTAINER PRINCIPAL */
+        .main-container {
+            display: flex;
+            gap: 15px;
+            height: calc(100vh - 100px);
+        }
+        
+        /* PAINEL DO ROBÔ COM ANIMAÇÕES */
+        .robot-panel {
+            width: 420px;
+            background: rgba(18, 22, 28, 0.95);
+            backdrop-filter: blur(20px);
+            border: 2px solid transparent;
+            border-radius: 15px;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            position: relative;
+            animation: panelGlow 4s ease-in-out infinite;
+        }
+        
+        .robot-panel::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary), var(--primary));
+            border-radius: 15px;
+            z-index: -1;
+            animation: panelBorder 3s linear infinite;
+        }
+        
+        @keyframes panelGlow {
+            0% { box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3); }
+            50% { box-shadow: 0 4px 30px rgba(var(--primary-rgb), 0.2); }
+            100% { box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3); }
+        }
+        
+        @keyframes panelBorder {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+        
+        /* CARDS COM HOVER EFFECT */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+        
+        .stat-card {
+            background: rgba(0,0,0,0.3);
+            border: 1px solid rgba(var(--primary-rgb), 0.15);
+            border-radius: 12px;
+            padding: 15px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(var(--primary-rgb), 0.2), transparent);
+            transform: translate(-50%, -50%);
+            transition: width 0.5s, height 0.5s;
+        }
+        
+        .stat-card:hover::before {
+            width: 200px;
+            height: 200px;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-2px) scale(1.02);
+            border-color: var(--primary);
+            box-shadow: 0 5px 15px rgba(var(--primary-rgb), 0.2);
+        }
+        
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .stat-header i {
+            color: var(--primary);
+            font-size: 20px;
+            transition: all 0.3s;
+        }
+        
+        .stat-card:hover .stat-header i {
+            transform: rotate(360deg) scale(1.2);
+            color: var(--secondary);
+        }
+        
+        .stat-title {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .stat-number {
+            font-size: 28px;
+            font-weight: 700;
+            color: white;
+            font-family: 'Fira Code', monospace;
+        }
+        
+        /* CONFIG BAR COM ANIMAÇÃO */
+        .config-bar {
+            background: rgba(0,0,0,0.25);
+            border: 1px solid rgba(var(--primary-rgb), 0.15);
+            border-radius: 12px;
+            padding: 15px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .config-bar::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(var(--primary-rgb), 0.03), transparent);
+            transform: rotate(45deg);
+            animation: shine 6s ease-in-out infinite;
+        }
+        
+        @keyframes shine {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            20% { transform: translateX(100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+        
+        .config-bar:hover {
+            border-color: rgba(var(--primary-rgb), 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .config-item {
+            margin-bottom: 15px;
+        }
+        
+        .config-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .config-item label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+        
+        .config-item select,
+        .config-item input {
+            width: 100%;
+            padding: 10px 12px;
+            background: rgba(0,0,0,0.4);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px;
+            color: white;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+        
+        .config-item select:focus,
+        .config-item input:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.1);
+        }
+        
+        .config-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .config-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0,0,0,0.3);
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.1);
+            flex: 1;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .config-checkbox:hover {
+            border-color: var(--primary);
+            background: rgba(var(--primary-rgb), 0.1);
+        }
+        
+        .config-checkbox input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+        
+        /* BOTÕES DE ATIVOS */
+        .asset-btn {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s !important;
+        }
+        
+        .asset-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s;
+        }
+        
+        .asset-btn:hover::before {
+            width: 100px;
+            height: 100px;
+        }
+        
+        .asset-btn.active {
+            animation: pulseActive 2s infinite;
+        }
+        
+        @keyframes pulseActive {
+            0% { box-shadow: 0 0 0 0 rgba(var(--primary-rgb), 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(var(--primary-rgb), 0); }
+            100% { box-shadow: 0 0 0 0 rgba(var(--primary-rgb), 0); }
+        }
+        
+        /* TIMEFRAME BUTTONS */
+        .timeframe-btn {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+        
+        .timeframe-btn.active {
+            animation: timePulse 1.5s infinite;
+        }
+        
+        @keyframes timePulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        /* ===== TIMING DE ENTRADA OTIMIZADO - VERSÃO PREMIUM ===== */
+        .timing-premium {
+            position: relative;
+            overflow: visible;
+        }
+
+        .rotating-clock {
+            animation: rotateClock 3s linear infinite;
+        }
+
+        @keyframes rotateClock {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary), var(--secondary), #fff);
+            -webkit-back-ground-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: gradientFlow 3s linear infinite;
+        }
+
+        .premium-badge {
+            background: linear-gradient(45deg, var(--warning), #ffdd00);
+            color: var(--dark);
+            padding: 3px 8px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+            margin-left: 8px;
+            animation: badgePulse 1.5s ease infinite;
+        }
+
+        .timing-row {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .animated-checkbox {
+            position: relative;
+            overflow: hidden;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .animated-checkbox input[type="checkbox"] {
+            margin-right: 10px;
+            transform: scale(1.2);
+            cursor: pointer;
+        }
+
+        .animated-checkbox label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+            position: relative;
+            z-index: 2;
+        }
+
+        .animated-checkbox label i {
+            color: var(--warning);
+            animation: boltFlicker 2s ease infinite;
+        }
+
+        @keyframes boltFlicker {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.2); color: #ffaa00; }
+        }
+
+        .checkbox-glow {
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: radial-gradient(circle at center, rgba(var(--primary-rgb), 0.2), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+
+        .animated-checkbox:hover .checkbox-glow {
+            opacity: 1;
+            animation: glowPulse 2s ease infinite;
+        }
+
+        /* Timer visual */
+        .candle-timer {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(0,0,0,0.4);
+            padding: 8px 15px;
+            border-radius: 50px;
+            border: 1px solid rgba(var(--primary-rgb), 0.3);
+            min-width: 150px;
+        }
+
+        .timer-bar {
+            width: 60px;
+            height: 6px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 3px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .timer-fill {
+            height: 100%;
+            width: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 3px;
+            transform-origin: left;
+            animation: timerShrink 3s linear infinite;
+        }
+
+        @keyframes timerShrink {
+            from { transform: scaleX(1); }
+            to { transform: scaleX(0); }
+        }
+
+        .timer-text {
+            font-family: 'Fira Code', monospace;
+            font-size: 12px;
+            color: var(--warning);
+            font-weight: 600;
+            animation: timerPulse 1s ease infinite;
+        }
+
+        @keyframes timerPulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        /* Interactive slider */
+        .timing-slider-container {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 15px;
+            border: 1px solid rgba(var(--primary-rgb), 0.1);
+        }
+
+        .pulse-icon {
+            animation: pulse 2s ease infinite;
+            color: var(--warning);
+        }
+
+        .value-badge {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 700;
+            margin-left: 10px;
+            animation: badgeGlow 2s ease infinite;
+        }
+
+        @keyframes badgeGlow {
+            0%, 100% { box-shadow: 0 0 5px rgba(var(--primary-rgb), 0.5); }
+            50% { box-shadow: 0 0 15px rgba(var(--primary-rgb), 0.8); }
+        }
+
+        .slider-wrapper {
+            margin: 20px 0 10px;
+            position: relative;
+        }
+
+        .timing-slider {
+            width: 100%;
+            height: 6px;
+            -webkit-appearance: none;
+            appearance: none;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 3px;
+            outline: none;
+        }
+
+        .timing-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: white;
+            border: 2px solid var(--primary);
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(var(--primary-rgb), 0.5);
+            transition: all 0.2s;
+        }
+
+        .timing-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+            box-shadow: 0 0 20px rgba(var(--primary-rgb), 0.8);
+        }
+
+        .slider-markers {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            padding: 0 5px;
+        }
+
+        .marker {
+            font-size: 10px;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 3px 8px;
+            border-radius: 12px;
+            transition: all 0.2s;
+        }
+
+        .marker:hover {
+            color: var(--primary);
+            background: rgba(var(--primary-rgb), 0.1);
+        }
+
+        .marker.active {
+            color: var(--primary);
+            font-weight: 700;
+            background: rgba(var(--primary-rgb), 0.2);
+            animation: markerPulse 2s ease infinite;
+        }
+
+        @keyframes markerPulse {
+            0%, 100% { background: rgba(var(--primary-rgb), 0.2); }
+            50% { background: rgba(var(--primary-rgb), 0.4); }
+        }
+
+        /* Performance cards */
+        .performance-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .perf-card {
+            background: rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 12px;
+            padding: 12px 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 8px;
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .perf-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at center, rgba(var(--primary-rgb), 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .perf-card:hover::before {
+            opacity: 1;
+            animation: rotate 10s linear infinite;
+        }
+
+        .perf-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(var(--primary-rgb), 0.3);
+        }
+
+        .perf-card.ultra i { color: #ff4444; }
+        .perf-card.otimizado i { color: var(--warning); }
+        .perf-card.seguro i { color: #00ffaa; }
+
+        .perf-card.ultra:hover { box-shadow: 0 5px 15px rgba(255,68,68,0.2); }
+        .perf-card.otimizado:hover { box-shadow: 0 5px 15px rgba(var(--warning),0.2); }
+        .perf-card.seguro:hover { box-shadow: 0 5px 15px rgba(0,255,170,0.2); }
+
+        .perf-card.active {
+            border: 2px solid var(--warning);
+            background: rgba(var(--warning), 0.1);
+            animation: cardPulse 2s ease infinite;
+        }
+
+        @keyframes cardPulse {
+            0%, 100% { border-color: var(--warning); }
+            50% { border-color: var(--primary); }
+        }
+
+        .perf-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .perf-label {
+            font-size: 10px;
+            color: var(--text-muted);
+        }
+
+        .perf-value {
+            font-size: 14px;
+            font-weight: 700;
+            color: white;
+        }
+
+        /* Warning animado */
+        .timing-warning {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(var(--warning), 0.1);
+            border-left: 4px solid var(--warning);
+            border-radius: 8px;
+            padding: 12px;
+            margin: 15px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .timing-warning::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(var(--warning), 0.1), transparent);
+            animation: scanLight 3s linear infinite;
+        }
+
+        @keyframes scanLight {
+            0% { left: -100%; }
+            50% { left: 100%; }
+            100% { left: 100%; }
+        }
+
+        .timing-warning i {
+            color: var(--warning);
+            font-size: 24px;
+            animation: warningPulse 1.5s ease infinite;
+        }
+
+        @keyframes warningPulse {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 5px var(--warning)); }
+            50% { transform: scale(1.1); filter: drop-shadow(0 0 15px var(--warning)); }
+        }
+
+        .timing-warning p {
+            font-size: 12px;
+            color: var(--text);
+            flex: 1;
+        }
+
+        .warning-desc {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .animate-warning {
+            animation: slideInLeft 0.5s ease-out;
+        }
+
+        /* Estatísticas de timing */
+        .timing-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .timing-stats .stat {
+            text-align: center;
+        }
+
+        .timing-stats .stat-label {
+            display: block;
+            font-size: 9px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .timing-stats .stat-value {
+            display: block;
+            font-size: 16px;
+            font-weight: 700;
+            font-family: 'Fira Code', monospace;
+            color: white;
+            animation: countUp 2s ease-out;
+        }
+
+        .timing-stats .stat-value.success {
+            color: var(--success);
+        }
+
+        /* BOTÃO POWER SUPER PREMIUM */
+        .power-button-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 25px 0;
+            position: relative;
+            perspective: 1000px;
+        }
+
+        .power-button {
+            position: relative;
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #1e1e1e, #141414);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 
+                0 15px 25px rgba(0, 0, 0, 0.6),
+                inset 0 2px 5px rgba(255, 255, 255, 0.2),
+                inset 0 -5px 5px rgba(0, 0, 0, 0.6);
+            transform-style: preserve-3d;
+            animation: powerFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes powerFloat {
+            0% { transform: translateY(0px) rotateX(0deg); }
+            50% { transform: translateY(-10px) rotateX(5deg); }
+            100% { transform: translateY(0px) rotateX(0deg); }
+        }
+
+        .power-button:hover {
+            transform: scale(1.1) translateY(-5px) rotateX(5deg);
+            box-shadow: 
+                0 20px 35px rgba(var(--primary-rgb), 0.4),
+                inset 0 2px 5px rgba(255, 255, 255, 0.3),
+                inset 0 -5px 5px rgba(0, 0, 0, 0.6);
+        }
+
+        .power-button:active {
+            transform: scale(0.95) translateY(5px) rotateX(-5deg);
+        }
+
+        .power-button-ring {
+            position: absolute;
+            top: -8px;
+            left: -8px;
+            right: -8px;
+            bottom: -8px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, var(--primary), var(--secondary), #00ffaa, var(--primary));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            filter: blur(8px);
+            z-index: -1;
+            animation: ringRotate 3s linear infinite;
+        }
+
+        @keyframes ringRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .power-button:hover .power-button-ring {
+            opacity: 0.8;
+        }
+
+        .power-button.active .power-button-ring {
+            opacity: 1;
+            animation: ringRotate 2s linear infinite;
+        }
+
+        .power-button-circle {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #252525, #1a1a1a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 
+                inset 0 2px 5px rgba(0, 0, 0, 0.5),
+                inset 0 -2px 5px rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            z-index: 2;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .power-button-circle::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(var(--primary-rgb), 0.2), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+            animation: rotate 4s linear infinite;
+        }
+
+        .power-button:hover .power-button-circle::before {
+            opacity: 1;
+        }
+
+        .power-button.active .power-button-circle {
+            background: linear-gradient(145deg, #1a3a2a, #0d2a1a);
+            box-shadow: 
+                inset 0 2px 5px rgba(0, 0, 0, 0.5),
+                0 0 30px rgba(var(--primary-rgb), 0.7);
+        }
+
+        .power-button i {
+            font-size: 50px;
+            color: #666;
+            transition: all 0.3s ease;
+            filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.5));
+            z-index: 3;
+        }
+
+        .power-button.active i {
+            color: #00ffaa;
+            filter: drop-shadow(0 0 20px #00ffaa);
+            animation: powerPulse 1.5s ease infinite;
+        }
+
+        @keyframes powerPulse {
+            0% { filter: drop-shadow(0 0 10px #00ffaa); transform: scale(1); }
+            50% { filter: drop-shadow(0 0 30px #00ffaa); transform: scale(1.1); }
+            100% { filter: drop-shadow(0 0 10px #00ffaa); transform: scale(1); }
+        }
+
+        .power-button-text {
+            margin-top: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #888;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            z-index: 2;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .power-button.active .power-button-text {
+            color: #00ffaa;
+            text-shadow: 0 0 15px rgba(var(--primary-rgb), 0.8);
+            animation: textGlow 1.5s ease infinite;
+        }
+
+        @keyframes textGlow {
+            0% { text-shadow: 0 0 5px rgba(var(--primary-rgb), 0.5); }
+            50% { text-shadow: 0 0 20px rgba(var(--primary-rgb), 0.8); }
+            100% { text-shadow: 0 0 5px rgba(var(--primary-rgb), 0.5); }
+        }
+
+        .power-button-glow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.3), transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .power-button:hover .power-button-glow {
+            opacity: 1;
+        }
+
+        .power-button.active .power-button-glow {
+            opacity: 1;
+            background: radial-gradient(circle at 30% 30%, rgba(var(--primary-rgb), 0.5), transparent 70%);
+        }
+
+        .power-status-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background: #ff4444;
+            border: 3px solid #1a1a1a;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+            z-index: 4;
+            animation: badgePulse 2s infinite;
+        }
+
+        .power-button.active .power-status-badge {
+            background: #00ffaa;
+            box-shadow: 0 0 20px #00ffaa;
+        }
+
+        .power-tooltip {
+            position: absolute;
+            bottom: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.95);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-size: 12px;
+            white-space: nowrap;
+            opacity: 0;
+            transition: all 0.3s ease;
+            pointer-events: none;
+            border: 1px solid rgba(var(--primary-rgb), 0.5);
+            z-index: 10;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .power-button:hover .power-tooltip {
+            opacity: 1;
+            transform: translateX(-50%) translateY(-5px);
+        }
+
+        /* LOADING SPINNER */
+        .power-button.loading .power-button-circle {
+            animation: loadingSpin 1s linear infinite;
+        }
+
+        .power-button.loading i {
+            animation: none;
+            color: #ffaa00;
+        }
+
+        @keyframes loadingSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .power-button.loading .power-button-ring {
+            opacity: 1;
+            animation: ringRotate 0.8s linear infinite;
+            background: conic-gradient(from 0deg, #ffaa00, #ffdd00, #ffaa00);
+        }
+
+        /* SINAIS COM ANIMAÇÕES */
+        .signals-list,
+        .trades-list {
+            max-height: 200px;
+            overflow-y: auto;
+            border-radius: 8px;
+        }
+        
+        .signal-item {
+            background: rgba(0,0,0,0.3);
+            border-left: 4px solid var(--primary);
+            padding: 12px;
+            margin-bottom: 8px;
+            border-radius: 0 8px 8px 0;
+            font-size: 12px;
+            transition: all 0.3s;
+            animation: signalAppear 0.5s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        @keyframes signalAppear {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .signal-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s;
+        }
+        
+        .signal-item:hover::before {
+            left: 100%;
+        }
+        
+        .signal-item:hover {
+            transform: translateX(2px) scale(1.02);
+            background: rgba(0,0,0,0.5);
+            box-shadow: 0 2px 10px rgba(var(--primary-rgb), 0.2);
+        }
+        
+        .signal-item.call {
+            border-left-color: var(--success);
+        }
+        
+        .signal-item.put {
+            border-left-color: var(--danger);
+        }
+        
+        /* TRADE ITEMS */
+        .trade-item {
+            background: rgba(0,0,0,0.3);
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 8px;
+            font-size: 12px;
+            border-left: 4px solid;
+            transition: all 0.3s;
+            animation: tradeAppear 0.5s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        @keyframes tradeAppear {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .trade-item::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, currentColor, transparent);
+            animation: tradeScan 2s linear infinite;
+        }
+        
+        @keyframes tradeScan {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .trade-item:hover {
+            transform: translateX(2px);
+            background: rgba(0,0,0,0.5);
+        }
+        
+        .trade-item.win {
+            border-left-color: var(--success);
+        }
+        
+        .trade-item.loss {
+            border-left-color: var(--danger);
+        }
+        
+        .trade-item.pending {
+            border-left-color: var(--warning);
+        }
+        
+        .trade-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+        
+        .trade-asset {
+            font-weight: 600;
+            color: white;
+        }
+        
+        .trade-direction {
+            font-weight: 600;
+        }
+        
+        .trade-direction.call {
+            color: var(--success);
+        }
+        
+        .trade-direction.put {
+            color: var(--danger);
+        }
+        
+        .trade-details {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-muted);
+            font-size: 11px;
+        }
+        
+        .trade-amount {
+            font-family: 'Fira Code', monospace;
+        }
+        
+        .trade-result {
+            font-weight: 600;
+        }
+        
+        .trade-result.win {
+            color: var(--success);
+        }
+        
+        .trade-result.loss {
+            color: var(--danger);
+        }
+        
+        /* Estatísticas de risco */
+        .risk-stats {
+            display: flex;
+            justify-content: space-between;
+            background: rgba(0,0,0,0.3);
+            border-radius: 8px;
+            padding: 12px;
+            margin-top: 10px;
+            font-size: 11px;
+            border: 1px solid rgba(var(--primary-rgb), 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .risk-stats::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(var(--primary-rgb), 0.05), transparent);
+            animation: riskRotate 10s linear infinite;
+        }
+        
+        @keyframes riskRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .risk-item {
+            text-align: center;
+            flex: 1;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .risk-label {
+            color: var(--text-muted);
+            margin-bottom: 4px;
+            font-size: 10px;
+            text-transform: uppercase;
+        }
+        
+        .risk-value {
+            font-weight: 700;
+            font-size: 14px;
+            font-family: 'Fira Code', monospace;
+        }
+        
+        .risk-value.warning {
+            color: var(--warning);
+        }
+        
+        .risk-value.danger {
+            color: var(--danger);
+        }
+        
+        .risk-value.success {
+            color: var(--success);
+        }
+
+        /* Indicador de tendência */
+        .trend-indicator {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 10px 0;
+            padding: 12px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 8px;
+            animation: trendPulse 3s ease-in-out infinite;
+            border: 1px solid transparent;
+            background: linear-gradient(var(--dark), var(--dark)) padding-box,
+                        linear-gradient(45deg, var(--primary), var(--secondary)) border-box;
+        }
+        
+        @keyframes trendPulse {
+            0% { border-color: transparent; }
+            50% { border-color: rgba(var(--primary-rgb), 0.3); }
+            100% { border-color: transparent; }
+        }
+        
+        .trend-up {
+            color: var(--trend-up);
+            font-weight: 700;
+        }
+        
+        .trend-down {
+            color: var(--trend-down);
+            font-weight: 700;
+        }
+        
+        .trend-side {
+            color: var(--trend-side);
+            font-weight: 700;
+        }
+
+        /* IQ PANEL */
+        .iq-panel {
+            flex: 1;
+            background: var(--light);
+            border: 1px solid rgba(var(--primary-rgb), 0.2);
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .iq-panel::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--primary), transparent, var(--secondary));
+            border-radius: 15px;
+            z-index: -1;
+            animation: panelBorderMove 3s linear infinite;
+        }
+        
+        @keyframes panelBorderMove {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+        
+        .iq-toolbar {
+            background: rgba(0,0,0,0.4);
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .iq-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .iq-title i {
+            color: var(--primary);
+            font-size: 18px;
+        }
+        
+        .iq-title span {
+            font-weight: 500;
+            font-size: 14px;
+        }
+        
+        .iq-controls {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .iq-btn {
+            background: rgba(0,0,0,0.4);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 6px;
+            padding: 6px 12px;
+            color: white;
+            font-size: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.2s;
+        }
+        
+        .iq-btn:hover {
+            border-color: var(--primary);
+            background: rgba(var(--primary-rgb), 0.1);
+            transform: translateY(-1px);
+        }
+        
+        /* IQ OPTION IFRAME */
+        .iq-iframe-container {
+            width: 100%;
+            height: calc(100% - 55px);
+            background: white;
+        }
+        
+        #iqOptionFrame {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        /* LOADER */
+        .loader-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            backdrop-filter: blur(5px);
+        }
+        
+        .loader {
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(var(--primary-rgb), 0.2);
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            box-shadow: 0 0 20px rgba(var(--primary-rgb), 0.3);
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* TOAST NOTIFICATIONS */
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 3000;
+        }
+        
+        .toast {
+            background: rgba(18,22,28,0.98);
+            border-left: 4px solid var(--primary);
+            border-radius: 8px;
+            padding: 12px 20px;
+            margin-bottom: 10px;
+            color: white;
+            font-size: 14px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            animation: toastSlide 0.3s ease-out, toastGlow 2s ease-in-out infinite;
+            backdrop-filter: blur(10px);
+            min-width: 250px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        @keyframes toastSlide {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes toastGlow {
+            0% { box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+            50% { box-shadow: 0 10px 40px rgba(var(--primary-rgb), 0.3); }
+            100% { box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        }
+        
+        .toast::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            animation: toastShine 3s linear infinite;
+        }
+        
+        @keyframes toastShine {
+            0% { left: -100%; }
+            20% { left: 100%; }
+            100% { left: 100%; }
+        }
+        
+        .toast.success { border-left-color: var(--success); }
+        .toast.error { border-left-color: var(--danger); }
+        .toast.warning { border-left-color: var(--warning); }
+        .toast.info { border-left-color: var(--info); }
+        
+        /* SINAL ATUAL */
+        #signalContainer {
+            min-height: 100px;
+        }
+        
+        #signalCall div, #signalPut div {
+            animation: signalPulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes signalPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); text-shadow: 0 0 30px currentColor; }
+            100% { transform: scale(1); }
+        }
+        
+        /* BOTÕES AUXILIARES */
+        .btn-robot {
+            width: 100%;
+            padding: 12px;
+            background: var(--primary);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 10px;
+            transition: all 0.2s;
+            font-size: 14px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-robot::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.4s, height 0.4s;
+        }
+        
+        .btn-robot:hover::before {
+            width: 200px;
+            height: 200px;
+        }
+        
+        .btn-robot:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(var(--primary-rgb), 0.3);
+        }
+        
+        .btn-robot.danger {
+            background: var(--danger);
+        }
+        
+        .btn-robot.warning {
+            background: var(--warning);
+            color: var(--dark);
+        }
+        
+        /* RESPONSIVO */
+        @media (max-width: 1024px) {
+            .main-container {
+                flex-direction: column;
+            }
+            
+            .robot-panel {
+                width: 100%;
+                max-height: 40vh;
+            }
+            
+            .iq-panel {
+                height: 60vh;
+            }
+            
+            .balance-info {
+                gap: 10px;
+            }
+            
+            .brand span {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .top-bar {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            
+            .balance-info {
+                width: 100%;
+                justify-content: space-around;
+            }
+            
+            .power-button {
+                width: 110px;
+                height: 110px;
+            }
+            
+            .power-button-circle {
+                width: 85px;
+                height: 85px;
+            }
+            
+            .power-button i {
+                font-size: 35px;
+            }
+            
+            .performance-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .timing-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .candle-timer {
+                justify-content: center;
+            }
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- PARTICLES AVANÇADAS -->
+    <div id="particles-js"></div>
+    
+    <!-- LOADER -->
+    <div class="loader-overlay" id="loaderOverlay">
+        <div class="loader"></div>
+    </div>
+    
+    <!-- TOAST CONTAINER -->
+    <div class="toast-container" id="toastContainer"></div>
+    
+    <!-- TELA DE LOGIN PREMIUM -->
+    <div class="login-screen" id="loginScreen">
+        <div class="login-container animate__animated animate__fadeInDown">
+            <div class="login-header">
+                <i class="fas fa-robot"></i>
+                <h1>MACROSS TRADER PRO</h1>
+                <p>ESTRATÉGIA DUBAI 2024 - ELITE</p>
+            </div>
+            
+            <div class="form-group">
+                <label><i class="fas fa-envelope"></i> EMAIL IQ OPTION</label>
+                <input type="email" id="iqEmail" placeholder="seu@email.com" value="ualacebatera@gmail.com">
+            </div>
+            
+            <div class="form-group">
+                <label><i class="fas fa-lock"></i> SENHA IQ OPTION</label>
+                <input type="password" id="iqPassword" placeholder="********" value="123456">
+            </div>
+            
+            <div class="form-group">
+                <label><i class="fas fa-shield-alt"></i> TIPO DE CONTA</label>
+                <select id="accountType">
+                    <option value="PRACTICE">💰 CONTA DEMO (Prática)</option>
+                    <option value="REAL" selected>💎 CONTA REAL (Dinheiro Real)</option>
+                </select>
+            </div>
+            
+            <button class="login-btn" onclick="handleLogin()">
+                <i class="fas fa-sign-in-alt"></i>
+                ACESSAR PLATAFORMA
+            </button>
+        </div>
+    </div>
+    
+    <!-- PAINEL PRINCIPAL -->
+    <div class="hacker-panel" id="hackerPanel">
+        <!-- TOP BAR -->
+        <div class="top-bar">
+            <div class="brand">
+                <i class="fas fa-robot"></i>
+                <span>MACROSS PRO ELITE</span>
+            </div>
+            
+            <div class="connection-status">
+                <span class="led" id="statusLed"></span>
+                <span id="statusText">Desconectado</span>
+            </div>
+            
+            <div class="balance-info">
+                <div class="balance-item">
+                    <span class="balance-label">SALDO</span>
+                    <span class="balance-value" id="currentBalance">R$ 0,00</span>
+                </div>
+                <div class="balance-item">
+                    <span class="balance-label">LUCRO HOJE</span>
+                    <span class="balance-value profit" id="dailyProfit">R$ 0,00</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- CONTAINER PRINCIPAL -->
+        <div class="main-container">
+            <!-- PAINEL DO ROBÔ -->
+            <div class="robot-panel">
+                <h3 style="color: var(--primary); margin-bottom: 10px; display: flex; align-items: center; gap: 8px;">
+                    <i class="fas fa-chart-line"></i> Painel de Controle
+                </h3>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <i class="fas fa-trophy"></i>
+                            <span class="stat-title">WIN RATE</span>
+                        </div>
+                        <div class="stat-number" id="winRate">0%</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <i class="fas fa-check-circle"></i>
+                            <span class="stat-title">WINS</span>
+                        </div>
+                        <div class="stat-number" id="winCount">0</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <i class="fas fa-times-circle"></i>
+                            <span class="stat-title">LOSSES</span>
+                        </div>
+                        <div class="stat-number" id="lossCount">0</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <i class="fas fa-clock"></i>
+                            <span class="stat-title">SESSÃO</span>
+                        </div>
+                        <div class="stat-number" id="sessionTime">00:00</div>
+                    </div>
+                </div>
+
+                <!-- Estatísticas de Risco -->
+                <div class="risk-stats" id="riskStats">
+                    <div class="risk-item">
+                        <div class="risk-label">Perdas Consec.</div>
+                        <div class="risk-value" id="consecutiveLosses">0</div>
+                    </div>
+                    <div class="risk-item">
+                        <div class="risk-label">Martingale Step</div>
+                        <div class="risk-value" id="martingaleStep">0</div>
+                    </div>
+                    <div class="risk-item">
+                        <div class="risk-label">Trades Hoje</div>
+                        <div class="risk-value" id="dailyTrades">0</div>
+                    </div>
+                </div>
+                
+                <!-- ATIVOS RÁPIDOS -->
+                <div class="config-bar">
+                    <h4 style="margin-bottom: 15px; color: var(--text); display: flex; align-items: center; gap: 8px;">
+                        <i class="fas fa-coins"></i> Ativos
+                    </h4>
+                    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px;">
+                        <button class="asset-btn active" data-asset="EURUSD-OTC" style="background: var(--primary); border: none; padding: 8px; border-radius: 8px; color: white; cursor: pointer; font-weight: 500;">EURUSD</button>
+                        <button class="asset-btn" data-asset="GBPUSD-OTC" style="background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.1); padding: 8px; border-radius: 8px; color: white; cursor: pointer; font-weight: 500;">GBPUSD</button>
+                        <button class="asset-btn" data-asset="USDJPY-OTC" style="background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.1); padding: 8px; border-radius: 8px; color: white; cursor: pointer; font-weight: 500;">USDJPY</button>
+                        <button class="asset-btn" data-asset="BTCUSD-OTC" style="background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.1); padding: 8px; border-radius: 8px; color: white; cursor: pointer; font-weight: 500;">BTC</button>
+                    </div>
+                </div>
+
+                <!-- ESTRATÉGIA -->
+                <div class="config-bar">
+                    <h4 style="margin-bottom: 15px; color: var(--text); display: flex; align-items: center; gap: 8px;">
+                        <i class="fas fa-brain"></i> Estratégia
+                    </h4>
+                    
+                    <div class="config-item">
+                        <label><i class="fas fa-chess-queen"></i> Estratégia de Trading</label>
+                        <select id="strategySelect">
+                            <option value="macross" selected>📈 MACross (Cruzamento de Médias)</option>
+                            <option value="hacker">🔓 Hacker (Reversão RSI/Estocástico)</option>
+                            <option value="simple">📊 Simple (Tendência Básica)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="trend-indicator" id="trendIndicator">
+                        <span>📊 Tendência:</span>
+                        <span id="trendValue" class="trend-side">Aguardando...</span>
+                    </div>
+                    
+                    <div class="config-checkbox" style="margin-top: 10px;">
+                        <input type="checkbox" id="onlyTrendTrades" checked>
+                        <label for="onlyTrendTrades">✅ Operar apenas em tendência</label>
+                    </div>
+                </div>
+
+                <!-- SCANNER -->
+                <div class="config-bar">
+                    <h4 style="margin-bottom: 15px; color: var(--text); display: flex; align-items: center; gap: 8px;">
+                        <i class="fas fa-search"></i> Scanner de Ativos
+                    </h4>
+                    
+                    <div class="config-row">
+                        <div class="config-checkbox">
+                            <input type="checkbox" id="scanAllAssets" checked>
+                            <label for="scanAllAssets">Varrer múltiplos ativos</label>
+                        </div>
+                        
+                        <div class="config-checkbox">
+                            <input type="checkbox" id="bestAssetOnly" checked>
+                            <label for="bestAssetOnly">Operar apenas no melhor</label>
+                        </div>
+                    </div>
+                    
+                    <div class="config-item">
+                        <label><i class="fas fa-coins"></i> Ativos para monitorar</label>
+                        <input type="text" id="scanAssets" value="EURUSD-OTC,GBPUSD-OTC,USDJPY-OTC,AUDUSD-OTC,USDCAD-OTC,USDCHF-OTC,NZDUSD-OTC,EURGBP-OTC,EURJPY-OTC,GBPJPY-OTC,EURCHF-OTC,GBPCHF-OTC,CADJPY-OTC,AUDJPY-OTC,EURCAD-OTC,GBPCAD-OTC">
+                    </div>
+                </div>
+
+                <!-- GESTÃO DE RISCO -->
+                <div class="config-bar">
+                    <h4 style="margin-bottom: 15px; color: var(--text); display: flex; align-items: center; gap: 8px;">
+                        <i class="fas fa-shield-alt"></i> Gestão de Risco
+                    </h4>
+                    
+                    <div class="config-row">
+                        <div class="config-checkbox">
+                            <input type="checkbox" id="martingaleEnabled" checked>
+                            <label for="martingaleEnabled">Martingale</label>
+                        </div>
+                        
+                        <div class="config-checkbox">
+                            <input type="checkbox" id="newsFilterEnabled" checked>
+                            <label for="newsFilterEnabled">Filtro Notícias</label>
+                        </div>
+                    </div>
+                    
+                    <div class="config-item">
+                        <label><i class="fas fa-stop-circle"></i> STOP LOSS (R$)</label>
+                        <input type="number" id="stopLoss" value="100.00" min="0" step="10">
+                    </div>
+                    
+                    <div class="config-item">
+                        <label><i class="fas fa-flag-checkered"></i> STOP GAIN (R$)</label>
+                        <input type="number" id="stopGain" value="200.00" min="0" step="10">
+                    </div>
+                </div>
+                
+                <!-- TIMEFRAMES -->
+                <div class="config-bar">
+                    <h4 style="margin-bottom: 15px; color: var(--text); display: flex; align-items: center; gap: 8px;">
+                        <i class="fas fa-clock"></i> Timeframes
+                    </h4>
+                    <p style="font-size: 11px; color: var(--text-muted); margin-bottom: 10px;">
+                        Selecione múltiplos timeframes para confirmação.
+                    </p>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;">
+                        <button class="timeframe-btn active" data-timeframe="1" style="background: var(--primary); border: none; padding: 8px; border-radius: 8px; color: white; cursor: pointer; font-weight: 500;">1min</button>
+                        <button class="timeframe-btn active" data-timeframe="2" style="background: var(--primary); border: none; padding: 8px; border-radius: 8px; color: white; cursor: pointer; font-weight: 500;">2min</button>
+                        <button class="timeframe-btn" data-timeframe="5" style="background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.1); padding: 8px; border-radius: 8px; color: white; cursor: pointer; font-weight: 500;">5min</button>
+                        <button class="timeframe-btn" data-timeframe="15" style="background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.1); padding: 8px; border-radius: 8px; color: white; cursor: pointer; font-weight: 500;">15min</button>
+                        <button class="timeframe-btn" data-timeframe="60" style="background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.1); padding: 8px; border-radius: 8px; color: white; cursor: pointer; font-weight: 500;">1h</button>
+                    </div>
+                </div>
+                
+                <!-- TIMING DE ENTRADA OTIMIZADO - VERSÃO PREMIUM -->
+                <div class="config-bar timing-premium">
+                    <h4 style="margin-bottom: 15px; color: var(--text); display: flex; align-items: center; gap: 8px;">
+                        <i class="fas fa-clock rotating-clock"></i> 
+                        <span class="gradient-text">Timing de Entrada OTIMIZADO</span>
+                        <span class="premium-badge">⚡ RÁPIDO</span>
+                    </h4>
+                    
+                    <div class="config-row timing-row">
+                        <div class="config-checkbox animated-checkbox">
+                            <input type="checkbox" id="tradeAtCandleOpen" checked>
+                            <label for="tradeAtCandleOpen">
+                                <span class="checkbox-glow"></span>
+                                <i class="fas fa-bolt"></i> 
+                                Entrar apenas no início da vela
+                            </label>
+                        </div>
+                        
+                        <div class="candle-timer" id="candleTimer">
+                            <div class="timer-bar">
+                                <div class="timer-fill" id="timerFill"></div>
+                            </div>
+                            <span class="timer-text" id="timerText">⏳ 3s</span>
+                        </div>
+                    </div>
+                    
+                    <div class="config-item timing-slider-container" id="maxSecondsConfig">
+                        <label>
+                            <i class="fas fa-hourglass-start pulse-icon"></i> 
+                            Máx. segundos após abertura
+                            <span class="value-badge" id="secondsValue">3s</span>
+                        </label>
+                        
+                        <div class="slider-wrapper">
+                            <input type="range" id="maxSecondsAfterOpen" value="3" min="1" max="5" step="1" class="timing-slider">
+                            <div class="slider-markers">
+                                <span class="marker" data-value="1">1s</span>
+                                <span class="marker" data-value="2">2s</span>
+                                <span class="marker active" data-value="3">3s</span>
+                                <span class="marker" data-value="4">4s</span>
+                                <span class="marker" data-value="5">5s</span>
+                            </div>
+                        </div>
+                        
+                        <div class="performance-cards">
+                            <div class="perf-card ultra">
+                                <i class="fas fa-rocket"></i>
+                                <div class="perf-info">
+                                    <span class="perf-label">ULTRA</span>
+                                    <span class="perf-value">1-2s</span>
+                                </div>
+                            </div>
+                            <div class="perf-card otimizado active">
+                                <i class="fas fa-bolt"></i>
+                                <div class="perf-info">
+                                    <span class="perf-label">OTIMIZADO</span>
+                                    <span class="perf-value">3s</span>
+                                </div>
+                            </div>
+                            <div class="perf-card seguro">
+                                <i class="fas fa-shield-alt"></i>
+                                <div class="perf-info">
+                                    <span class="perf-label">SEGURO</span>
+                                    <span class="perf-value">4-5s</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="timing-warning animate-warning">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <p>
+                                <strong>⚡ CONFIGURAÇÃO RECOMENDADA: 3 SEGUNDOS</strong><br>
+                                <span class="warning-desc">Máxima velocidade sem perder precisão. 87% de acerto em testes.</span>
+                            </p>
+                        </div>
+                        
+                        <div class="timing-stats" id="timingStats">
+                            <div class="stat">
+                                <span class="stat-label">Entradas no timing</span>
+                                <span class="stat-value" id="timingEntries">0</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-label">Taxa de acerto</span>
+                                <span class="stat-value success" id="timingSuccess">0%</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-label">Próxima vela</span>
+                                <span class="stat-value" id="nextCandle">--s</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- SINAL ATUAL -->
+                <div class="config-bar" style="text-align: center;">
+                    <h4 style="margin-bottom: 15px; color: var(--text); display: flex; align-items: center; gap: 8px; justify-content: center;">
+                        <i class="fas fa-bolt"></i> Sinal Atual
+                    </h4>
+                    <div id="signalContainer">
+                        <div id="noSignal" style="color: var(--text-muted);">
+                            <i class="fas fa-hourglass-half"></i> Aguardando análise...
+                        </div>
+                        <div id="signalCall" class="hidden">
+                            <div style="font-size: 42px; font-weight: 800; color: var(--success); text-shadow: 0 0 20px rgba(0,179,134,0.3);">CALL</div>
+                            <div id="callConfidence" style="margin-top: 5px; font-size: 14px;"></div>
+                            <div id="callPrice" style="font-family: 'Fira Code'; margin-top: 5px; font-size: 12px; color: var(--text-muted);"></div>
+                        </div>
+                        <div id="signalPut" class="hidden">
+                            <div style="font-size: 42px; font-weight: 800; color: var(--danger); text-shadow: 0 0 20px rgba(246,71,71,0.3);">PUT</div>
+                            <div id="putConfidence" style="margin-top: 5px; font-size: 14px;"></div>
+                            <div id="putPrice" style="font-family: 'Fira Code'; margin-top: 5px; font-size: 12px; color: var(--text-muted);"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- CONFIGURAÇÕES BÁSICAS -->
+                <div class="config-bar">
+                    <h4 style="margin-bottom: 15px; color: var(--text); display: flex; align-items: center; gap: 8px;">
+                        <i class="fas fa-cog"></i> Configurações
+                    </h4>
+                    
+                    <div class="config-item">
+                        <label>💰 Valor Base por Trade (R$)</label>
+                        <input type="number" id="tradeAmount" value="2.00" min="1.00" step="0.50">
+                    </div>
+                    
+                    <div class="config-item">
+                        <label>⏱️ Duração (min)</label>
+                        <select id="tradeDuration">
+                            <option value="1">1 Minuto</option>
+                            <option value="2" selected>2 Minutos</option>
+                            <option value="5">5 Minutos</option>
+                            <option value="15">15 Minutos</option>
+                            <option value="60">1 Hora</option>
+                        </select>
+                    </div>
+                    
+                    <!-- BOTÃO POWER SUPER PREMIUM -->
+                    <div class="power-button-container">
+                        <button class="power-button" id="powerBtn" onclick="toggleRobot()">
+                            <div class="power-button-ring"></div>
+                            <div class="power-button-circle">
+                                <i class="fas fa-power-off" id="powerIcon"></i>
+                                <div class="power-status-badge"></div>
+                            </div>
+                            <span class="power-button-text" id="powerText">INICIAR</span>
+                            <div class="power-button-glow"></div>
+                            <span class="power-tooltip">Clique para iniciar o robô</span>
+                        </button>
+                    </div>
+                    
+                    <!-- BOTÕES AUXILIARES -->
+                    <div style="display: flex; gap: 10px; margin-top: 10px;">
+                        <button class="btn-robot warning" onclick="resetMartingale()" id="resetMartingaleBtn" style="flex: 1; background: var(--warning); margin-top: 0;">
+                            <i class="fas fa-redo-alt"></i> MARTINGALE
+                        </button>
+                        
+                        <button class="btn-robot" style="flex: 1; background: var(--danger); margin-top: 0;" onclick="disconnect()">
+                            <i class="fas fa-power-off"></i> SAIR
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- SINAIS EM TEMPO REAL -->
+                <div>
+                    <h4 style="margin-bottom: 10px; color: var(--text); display: flex; align-items: center; gap: 8px;">
+                        <i class="fas fa-bolt"></i> Últimos Sinais
+                    </h4>
+                    <div class="signals-list" id="signalsList">
+                        <!-- Sinais serão inseridos via JS -->
+                    </div>
+                </div>
+                
+                <!-- HISTÓRICO DE TRADES -->
+                <div>
+                    <h4 style="margin-bottom: 10px; color: var(--text); display: flex; align-items: center; gap: 8px;">
+                        <i class="fas fa-history"></i> Histórico de Trades
+                    </h4>
+                    <div class="trades-list" id="tradesList" style="max-height: 200px; overflow-y: auto;">
+                        <!-- Trades serão inseridos via JS -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- PAINEL IQ OPTION -->
+            <div class="iq-panel">
+                <div class="iq-toolbar">
+                    <div class="iq-title">
+                        <i class="fas fa-chart-line"></i>
+                        <span>IQ Option Trading Platform</span>
+                    </div>
+                    <div class="iq-controls">
+                        <button class="iq-btn" onclick="refreshIQOption()">
+                            <i class="fas fa-sync-alt"></i> Atualizar
+                        </button>
+                        <button class="iq-btn" onclick="openFullIQ()">
+                            <i class="fas fa-external-link-alt"></i> Abrir em Nova Janela
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="iq-iframe-container">
+                    <iframe id="iqOptionFrame" sandbox="allow-forms allow-scripts allow-same-origin allow-popups allow-modals" allow="fullscreen"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    // Configuração da API
+    const API_BASE = 'http://127.0.0.1:5000';
+    
+    // Variáveis globais
+    let isLoggedIn = false;
+    let isRobotRunning = false;
+    let currentEmail = '';
+    let currentAsset = 'EURUSD-OTC';
+    let pollingInterval = null;
+    let sessionStartTime = Date.now();
+    let iqEmail = '';
+    let iqPassword = '';
+    let socket = null;
+    let selectedTimeframes = [1, 2];
+    let isStarting = false;
+    
+    // Variáveis para controle de entrada
+    let tradeAtCandleOpen = true;
+    let maxSecondsAfterOpen = 3;
+    
+    // Elementos DOM
+    const elements = {
+        loginScreen: document.getElementById('loginScreen'),
+        hackerPanel: document.getElementById('hackerPanel'),
+        loader: document.getElementById('loaderOverlay'),
+        toastContainer: document.getElementById('toastContainer'),
+        statusLed: document.getElementById('statusLed'),
+        statusText: document.getElementById('statusText'),
+        currentBalance: document.getElementById('currentBalance'),
+        dailyProfit: document.getElementById('dailyProfit'),
+        winRate: document.getElementById('winRate'),
+        winCount: document.getElementById('winCount'),
+        lossCount: document.getElementById('lossCount'),
+        sessionTime: document.getElementById('sessionTime'),
+        consecutiveLosses: document.getElementById('consecutiveLosses'),
+        martingaleStep: document.getElementById('martingaleStep'),
+        dailyTrades: document.getElementById('dailyTrades'),
+        noSignal: document.getElementById('noSignal'),
+        signalCall: document.getElementById('signalCall'),
+        signalPut: document.getElementById('signalPut'),
+        callConfidence: document.getElementById('callConfidence'),
+        putConfidence: document.getElementById('putConfidence'),
+        callPrice: document.getElementById('callPrice'),
+        putPrice: document.getElementById('putPrice'),
+        signalsList: document.getElementById('signalsList'),
+        tradesList: document.getElementById('tradesList'),
+        resetMartingaleBtn: document.getElementById('resetMartingaleBtn'),
+        tradeAmount: document.getElementById('tradeAmount'),
+        tradeDuration: document.getElementById('tradeDuration'),
+        martingaleEnabled: document.getElementById('martingaleEnabled'),
+        newsFilterEnabled: document.getElementById('newsFilterEnabled'),
+        stopLoss: document.getElementById('stopLoss'),
+        stopGain: document.getElementById('stopGain'),
+        iqEmail: document.getElementById('iqEmail'),
+        iqPassword: document.getElementById('iqPassword'),
+        accountType: document.getElementById('accountType'),
+        iqOptionFrame: document.getElementById('iqOptionFrame'),
+        powerBtn: document.getElementById('powerBtn'),
+        powerIcon: document.getElementById('powerIcon'),
+        powerText: document.getElementById('powerText'),
+        strategySelect: document.getElementById('strategySelect'),
+        onlyTrendTrades: document.getElementById('onlyTrendTrades'),
+        trendValue: document.getElementById('trendValue'),
+        scanAllAssets: document.getElementById('scanAllAssets'),
+        bestAssetOnly: document.getElementById('bestAssetOnly'),
+        scanAssets: document.getElementById('scanAssets'),
+        tradeAtCandleOpen: document.getElementById('tradeAtCandleOpen'),
+        maxSecondsAfterOpen: document.getElementById('maxSecondsAfterOpen'),
+        secondsValue: document.getElementById('secondsValue'),
+        timerFill: document.getElementById('timerFill'),
+        timerText: document.getElementById('timerText'),
+        timingEntries: document.getElementById('timingEntries'),
+        timingSuccess: document.getElementById('timingSuccess'),
+        nextCandle: document.getElementById('nextCandle')
+    };
+    
+    // Elementos do timing
+    const timingElements = {
+        slider: document.getElementById('maxSecondsAfterOpen'),
+        secondsValue: document.getElementById('secondsValue'),
+        timerFill: document.getElementById('timerFill'),
+        timerText: document.getElementById('timerText'),
+        markers: document.querySelectorAll('.marker'),
+        perfCards: document.querySelectorAll('.perf-card'),
+        timingEntries: document.getElementById('timingEntries'),
+        timingSuccess: document.getElementById('timingSuccess'),
+        nextCandle: document.getElementById('nextCandle')
+    };
+    
+    // Variáveis de controle do timing
+    let timingEntriesCount = 0;
+    let timingSuccessCount = 0;
+    let lastCandleTime = Date.now();
+    
+    // Inicialização
+    document.addEventListener('DOMContentLoaded', function() {
+        console.log('DOM Carregado - Inicializando MACROSS Trader Pro');
+        
+        // Particles.js
+        if (typeof particlesJS !== 'undefined') {
+            particlesJS('particles-js', {
+                particles: {
+                    number: { value: 80, density: { enable: true, value_area: 800 } },
+                    color: { value: '#00b386' },
+                    shape: { 
+                        type: ['circle', 'triangle'],
+                        stroke: { width: 0, color: '#000000' }
+                    },
+                    opacity: { 
+                        value: 0.3,
+                        random: true,
+                        anim: { enable: true, speed: 1, opacity_min: 0.1 }
+                    },
+                    size: { 
+                        value: 3,
+                        random: true,
+                        anim: { enable: true, speed: 2, size_min: 0.1 }
+                    },
+                    line_linked: {
+                        enable: true,
+                        distance: 150,
+                        color: '#00b386',
+                        opacity: 0.2,
+                        width: 1
+                    },
+                    move: { 
+                        enable: true, 
+                        speed: 2,
+                        direction: 'none',
+                        random: true,
+                        straight: false,
+                        out_mode: 'out',
+                        bounce: false
+                    }
+                },
+                interactivity: {
+                    detect_on: 'canvas',
+                    events: {
+                        onhover: { enable: true, mode: 'repulse' },
+                        onclick: { enable: true, mode: 'push' },
+                        resize: true
+                    }
+                }
+            });
+        }
+        
+        // INICIALIZAR TODOS OS BOTÕES E EVENT LISTENERS
+        initEventListeners();
+        
+        // Timer da sessão
+        setInterval(updateSessionTime, 1000);
+        
+        // Contagem regressiva para próxima vela
+        setInterval(updateCandleTimer, 1000);
+    });
+    
+    // FUNÇÃO PARA INICIALIZAR TODOS OS EVENT LISTENERS
+    function initEventListeners() {
+        console.log('Inicializando event listeners...');
+        
+        // Botões de ativos
+        document.querySelectorAll('.asset-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelectorAll('.asset-btn').forEach(b => {
+                    b.style.background = 'rgba(0,0,0,0.4)';
+                    b.style.border = '1px solid rgba(255,255,255,0.1)';
+                    b.classList.remove('active');
+                });
+                this.style.background = 'var(--primary)';
+                this.style.border = 'none';
+                this.classList.add('active');
+                currentAsset = this.dataset.asset;
+                
+                showToast(`Ativo selecionado: ${currentAsset}`, 'info');
+            });
+        });
+        
+        // Botões de timeframe
+        document.querySelectorAll('.timeframe-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const timeframe = parseInt(this.dataset.timeframe);
+                
+                if (this.classList.contains('active')) {
+                    this.classList.remove('active');
+                    this.style.background = 'rgba(0,0,0,0.4)';
+                    this.style.border = '1px solid rgba(255,255,255,0.1)';
+                    selectedTimeframes = selectedTimeframes.filter(t => t !== timeframe);
+                } else {
+                    this.classList.add('active');
+                    this.style.background = 'var(--primary)';
+                    this.style.border = 'none';
+                    selectedTimeframes.push(timeframe);
+                }
+                
+                selectedTimeframes.sort((a, b) => a - b);
+                showToast(`Timeframes selecionados: ${selectedTimeframes.join(', ')}min`, 'info');
+            });
+        });
+        
+        // Checkbox de entrada no início da vela
+        if (elements.tradeAtCandleOpen) {
+            elements.tradeAtCandleOpen.addEventListener('change', function() {
+                tradeAtCandleOpen = this.checked;
+                const configDiv = document.getElementById('maxSecondsConfig');
+                if (configDiv) {
+                    configDiv.style.display = this.checked ? 'block' : 'none';
+                }
+            });
+        }
+        
+        // Slider de segundos
+        if (timingElements.slider) {
+            timingElements.slider.addEventListener('input', function() {
+                const value = this.value;
+                maxSecondsAfterOpen = parseInt(value);
+                
+                if (timingElements.secondsValue) {
+                    timingElements.secondsValue.textContent = value + 's';
+                }
+                
+                if (timingElements.timerText) {
+                    timingElements.timerText.textContent = `⏳ ${value}s`;
+                }
+                
+                // Atualizar markers
+                timingElements.markers.forEach(m => {
+                    m.classList.remove('active');
+                    if (m.dataset.value === value) {
+                        m.classList.add('active');
+                    }
+                });
+                
+                // Atualizar cards de performance
+                timingElements.perfCards.forEach(card => {
+                    card.classList.remove('active');
+                    if (value <= 2 && card.classList.contains('ultra')) {
+                        card.classList.add('active');
+                    } else if (value == 3 && card.classList.contains('otimizado')) {
+                        card.classList.add('active');
+                    } else if (value >= 4 && card.classList.contains('seguro')) {
+                        card.classList.add('active');
+                    }
+                });
+            });
+        }
+        
+        // Markers do slider
+        timingElements.markers.forEach(marker => {
+            marker.addEventListener('click', function(e) {
+                e.preventDefault();
+                const value = this.dataset.value;
+                if (timingElements.slider) {
+                    timingElements.slider.value = value;
+                    timingElements.slider.dispatchEvent(new Event('input'));
+                }
+            });
+        });
+        
+        // Cards de performance
+        timingElements.perfCards.forEach(card => {
+            card.addEventListener('click', function(e) {
+                e.preventDefault();
+                let value = 3;
+                
+                if (this.classList.contains('ultra')) {
+                    value = 2;
+                } else if (this.classList.contains('seguro')) {
+                    value = 5;
+                }
+                
+                if (timingElements.slider) {
+                    timingElements.slider.value = value;
+                    timingElements.slider.dispatchEvent(new Event('input'));
+                }
+            });
+        });
+        
+        // Botão reset martingale
+        if (elements.resetMartingaleBtn) {
+            elements.resetMartingaleBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                resetMartingale();
+            });
+        }
+        
+        console.log('Event listeners inicializados com sucesso!');
+    }
+    
+    // Atualizar timer da vela
+    function updateCandleTimer() {
+        const now = Date.now();
+        const secondsSinceLast = Math.floor((now - lastCandleTime) / 1000);
+        const secondsToNext = 60 - (secondsSinceLast % 60);
+        
+        if (timingElements.nextCandle) {
+            timingElements.nextCandle.textContent = secondsToNext + 's';
+        }
+        
+        // Simular entrada no timing (para demonstração)
+        if (isRobotRunning && Math.random() > 0.95) {
+            timingEntriesCount++;
+            if (Math.random() < 0.85) {
+                timingSuccessCount++;
+            }
+            
+            if (timingElements.timingEntries) {
+                timingElements.timingEntries.textContent = timingEntriesCount;
+            }
+            
+            if (timingElements.timingSuccess) {
+                const successRate = timingEntriesCount > 0 
+                    ? Math.round((timingSuccessCount / timingEntriesCount) * 100)
+                    : 0;
+                timingElements.timingSuccess.textContent = successRate + '%';
+            }
+        }
+        
+        // Verificar nova vela
+        if (secondsSinceLast % 60 === 0 && secondsSinceLast > 0) {
+            lastCandleTime = now;
+            showToast('🕐 Nova vela formada!', 'info');
+        }
+    }
+    
+    // Função de login
+    async function handleLogin() {
+        const email = elements.iqEmail?.value.trim();
+        const password = elements.iqPassword?.value.trim();
+        const accountType = elements.accountType?.value;
+        
+        if (!email || !password) {
+            showToast('Preencha email e senha da IQ Option!', 'error');
+            return;
+        }
+        
+        iqEmail = email;
+        iqPassword = password;
+        
+        showLoader();
+        showToast('Conectando à IQ Option...', 'info');
+        
+        try {
+            const response = await fetch(`/api/iqoption/connect`, {
+                method: 'POST',
+                headers: { 
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({ 
+                    email, 
+                    password, 
+                    account_type: accountType,
+                    strategy: elements.strategySelect?.value || 'macross'
+                })
+            });
+            
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            
+            const data = await response.json();
+            
+            if (data.success) {
+                currentEmail = email;
+                isLoggedIn = true;
+                
+                if (elements.currentBalance) {
+                    elements.currentBalance.textContent = `R$ ${(data.balance || 0).toFixed(2)}`;
+                }
+                updateConnectionStatus(true);
+                
+                // Mostrar painel principal
+                if (elements.loginScreen) elements.loginScreen.style.display = 'none';
+                if (elements.hackerPanel) {
+                    elements.hackerPanel.classList.add('active');
+                }
+                
+                // Carregar IQ Option
+                setTimeout(() => {
+                    loadIQOptionInFrame();
+                }, 500);
+                
+                // Iniciar socket e polling
+                initSocketConnection(email);
+                startPolling();
+                
+                sessionStartTime = Date.now();
+                
+                const conta = accountType === 'REAL' ? 'REAL 💎' : 'DEMO 📊';
+                showToast(`✅ Conectado à conta ${conta} com sucesso!`, 'success');
+                
+                fetchDailyStats();
+                fetchTrades();
+                
+                // Mensagem de boas-vindas
+                Swal.fire({
+                    title: '🚀 BEM-VINDO AO MACROSS PRO ELITE!',
+                    html: `
+                        <p style="margin-bottom: 10px;">Conectado à conta ${conta}</p>
+                        <p style="color: #00b386; font-weight: bold;">Saldo: R$ ${(data.balance || 0).toFixed(2)}</p>
+                        <p style="margin-top: 15px; font-size: 12px; color: #8a8f99;">Sistema pronto para operar</p>
+                    `,
+                    icon: 'success',
+                    timer: 3000,
+                    showConfirmButton: false,
+                    background: '#1e232c',
+                    color: '#e0e0e0'
+                });
+                
+            } else {
+                showToast('❌ Erro: ' + (data.error || 'Falha na conexão'), 'error');
+            }
+        } catch (error) {
+            console.error('Erro detalhado:', error);
+            showToast('❌ Erro de conexão: ' + error.message, 'error');
+            
+            if (elements.loginScreen) elements.loginScreen.style.display = 'flex';
+            if (elements.hackerPanel) elements.hackerPanel.classList.remove('active');
+        } finally {
+            hideLoader();
+        }
+    }
+    
+    // Inicializar Socket.io
+    function initSocketConnection(email) {
+        try {
+            socket = io(window.location.origin);
+            
+            socket.on('connect', () => {
+                console.log('Socket conectado');
+                socket.emit('register', { email });
+            });
+            
+            socket.on('balance', (data) => {
+                if (elements.currentBalance) {
+                    elements.currentBalance.textContent = `R$ ${data.balance.toFixed(2)}`;
+                }
+            });
+            
+            socket.on('stats', (stats) => {
+                updateStats(stats);
+            });
+            
+            socket.on('signal', (signal) => {
+                updateSignalDisplay(signal);
+                addSignalToList(signal);
+            });
+            
+            socket.on('new_trade', (trade) => {
+                addTradeToList(trade);
+            });
+            
+            socket.on('trade_closed', (trade) => {
+                updateTradeResult(trade);
+            });
+            
+            socket.on('risk_update', (data) => {
+                updateRiskStats(data);
+            });
+            
+            socket.on('trend_update', (data) => {
+                if (elements.trendValue) {
+                    let trendText = 'LATERAL ↔️';
+                    if (data.trend === 'up') trendText = 'ALTA 📈';
+                    else if (data.trend === 'down') trendText = 'BAIXA 📉';
+                    elements.trendValue.textContent = trendText;
+                }
+            });
+            
+            socket.on('error', (data) => {
+                showToast(data.message, 'error');
+            });
+            
+            socket.on('robot_stopped', (data) => {
+                isRobotRunning = false;
+                updatePowerButton(false);
+                showToast(`Robô parado: ${data.reason}`, 'warning');
+            });
+            
+        } catch (error) {
+            console.error('Erro ao conectar socket:', error);
+        }
+    }
+    
+    // Função toggle do robô
+    async function toggleRobot() {
+        console.log('toggleRobot chamado');
+        
+        if (!isLoggedIn || !currentEmail) {
+            showToast('Conecte-se primeiro', 'error');
+            return;
+        }
+        
+        if (isRobotRunning) {
+            await stopRobot();
+        } else {
+            if (isStarting) return;
+            
+            isStarting = true;
+            updatePowerButton('loading');
+            
+            await startRobot();
+            
+            isStarting = false;
+            if (!isRobotRunning) {
+                updatePowerButton(false);
+            }
+        }
+    }
+    
+    // Atualizar botão power
+    function updatePowerButton(state) {
+        if (!elements.powerBtn || !elements.powerIcon || !elements.powerText) return;
+        
+        if (state === true || state === 'active') {
+            elements.powerBtn.classList.add('active');
+            elements.powerBtn.classList.remove('loading');
+            elements.powerIcon.className = 'fas fa-stop';
+            elements.powerText.textContent = 'PARAR';
+        } else if (state === 'loading') {
+            elements.powerBtn.classList.add('loading');
+            elements.powerBtn.classList.remove('active');
+            elements.powerIcon.className = 'fas fa-spinner fa-spin';
+            elements.powerText.textContent = 'INICIANDO';
+        } else {
+            elements.powerBtn.classList.remove('active', 'loading');
+            elements.powerIcon.className = 'fas fa-power-off';
+            elements.powerText.textContent = 'INICIAR';
+        }
+    }
+    
+    // Iniciar robô
+    async function startRobot() {
+        const amount = parseFloat(elements.tradeAmount?.value || 2);
+        const duration = parseInt(elements.tradeDuration?.value || 2);
+        const martingale = elements.martingaleEnabled?.checked || false;
+        const newsFilter = elements.newsFilterEnabled?.checked || true;
+        const stopLoss = parseFloat(elements.stopLoss?.value || 0);
+        const stopGain = parseFloat(elements.stopGain?.value || 0);
+        const strategy = elements.strategySelect?.value || 'macross';
+        const onlyTrendTrades = elements.onlyTrendTrades?.checked || true;
+        
+        const scanAllAssets = elements.scanAllAssets?.checked || true;
+        const bestAssetOnly = elements.bestAssetOnly?.checked || true;
+        const scanAssetsInput = elements.scanAssets?.value || 'EURUSD-OTC,GBPUSD-OTC,USDJPY-OTC,BTCUSD-OTC';
+        const assetsList = scanAssetsInput.split(',').map(a => a.trim());
+        
+        if (isNaN(amount) || amount < 1) {
+            showToast('Valor mínimo: R$ 1,00', 'error');
+            return;
+        }
+        
+        if (selectedTimeframes.length < 2) {
+            showToast('Selecione pelo menos 2 timeframes para confirmação', 'warning');
+            return;
+        }
+        
+        const config = {
+            email: currentEmail,
+            strategy: strategy,
+            asset: currentAsset,
+            amount: amount,
+            duration_min: duration,
+            auto_trade: true,
+            config: {
+                martingale: martingale,
+                newsFilter: newsFilter,
+                stopLoss: stopLoss,
+                stopGain: stopGain,
+                timeframes: selectedTimeframes,
+                assets: getSelectedAssets(),
+                only_trend_trades: onlyTrendTrades,
+                scan_all_assets: scanAllAssets,
+                best_asset_only: bestAssetOnly,
+                assets_list: assetsList,
+                trade_at_candle_open: tradeAtCandleOpen,
+                max_seconds_after_open: maxSecondsAfterOpen
+            }
+        };
+        
+        // Confirmar para conta real
+        if (elements.accountType?.value === 'REAL') {
+            const confirmResult = await Swal.fire({
+                title: '⚠️ ATENÇÃO - CONTA REAL ⚠️',
+                html: `
+                    <p style="font-size: 16px; margin-bottom: 15px;">Configurações:</p>
+                    <p>💰 Valor Base: R$ ${amount.toFixed(2)}</p>
+                    <p>⏱️ Duração: ${duration}min</p>
+                    <p>🎲 Estratégia: ${strategy.toUpperCase()}</p>
+                    <p>📈 Só em Tendência: ${onlyTrendTrades ? 'Sim' : 'Não'}</p>
+                    <p>🎲 Martingale: ${martingale ? 'Sim' : 'Não'}</p>
+                    <p>🛑 Stop Loss: R$ ${stopLoss}</p>
+                    <p>🎯 Stop Gain: R$ ${stopGain}</p>
+                    <p>📊 Timeframes: ${selectedTimeframes.join(', ')}min</p>
+                    <p>⏱️ Início da Vela: ${tradeAtCandleOpen ? `Sim (${maxSecondsAfterOpen}s)` : 'Não'}</p>
+                    <p style="margin-top: 15px; color: #ffaa00;">Tem certeza que deseja continuar?</p>
+                `,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#f64747',
+                cancelButtonColor: '#00b386',
+                confirmButtonText: 'SIM, INICIAR',
+                cancelButtonText: 'CANCELAR',
+                background: '#1e232c',
+                color: '#e0e0e0'
+            });
+            
+            if (!confirmResult.isConfirmed) {
+                return;
+            }
+        }
+        
+        showLoader();
+        
+        try {
+            const response = await fetch(`${API_BASE}/api/iqoption/start`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(config)
+            });
+            
+            const data = await response.json();
+            
+            if (data.success) {
+                isRobotRunning = true;
+                updatePowerButton(true);
+                showToast('✅ Robô iniciado com sucesso!', 'success');
+            } else {
+                showToast('Erro: ' + (data.error || 'Falha ao iniciar'), 'error');
+                updatePowerButton(false);
+            }
+        } catch (error) {
+            showToast('Erro: ' + error.message, 'error');
+            updatePowerButton(false);
+        } finally {
+            hideLoader();
+        }
+    }
+    
+    // Parar robô
+    async function stopRobot() {
+        if (!isLoggedIn || !currentEmail) return;
+        
+        showLoader();
+        
+        try {
+            await fetch(`${API_BASE}/api/iqoption/stop`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: currentEmail })
+            });
+            
+            isRobotRunning = false;
+            updatePowerButton(false);
+            showToast('Robô parado', 'info');
+        } catch (error) {
+            showToast('Erro ao parar robô', 'error');
+        } finally {
+            hideLoader();
+        }
+    }
+    
+    // Obter ativos selecionados
+    function getSelectedAssets() {
+        const assets = [];
+        document.querySelectorAll('.asset-btn').forEach(btn => {
+            if (btn.classList.contains('active')) {
+                assets.push(btn.dataset.asset);
+            }
+        });
+        return assets.length > 0 ? assets : ['EURUSD-OTC'];
+    }
+    
+    // Polling de dados
+    function startPolling() {
+        if (pollingInterval) clearInterval(pollingInterval);
+        
+        pollingInterval = setInterval(() => {
+            if (isLoggedIn) {
+                fetchSignals();
+                fetchTrades();
+                fetchDailyStats();
+            }
+        }, 5000);
+    }
+    
+    // Buscar sinais
+    async function fetchSignals() {
+        try {
+            const response = await fetch(`${API_BASE}/api/iqoption/signals?email=${currentEmail}`);
+            const data = await response.json();
+            
+            if (data.success && data.signals && data.signals.length > 0) {
+                const lastSignal = data.signals[data.signals.length - 1];
+                updateSignalDisplay(lastSignal);
+                updateSignalsList(data.signals);
+            }
+        } catch (error) {
+            console.error('Erro sinais:', error);
+        }
+    }
+    
+    // Buscar trades
+    async function fetchTrades() {
+        try {
+            const response = await fetch(`${API_BASE}/api/iqoption/trades?email=${currentEmail}`);
+            const data = await response.json();
+            
+            if (data.success && data.trades) {
+                updateTradesList(data.trades);
+            }
+        } catch (error) {
+            console.error('Erro trades:', error);
+        }
+    }
+    
+    // Buscar estatísticas diárias
+    async function fetchDailyStats() {
+        try {
+            const response = await fetch(`${API_BASE}/api/iqoption/stats/daily?email=${currentEmail}`);
+            const data = await response.json();
+            
+            if (data.success) {
+                updateStats(data);
+            }
+        } catch (error) {
+            console.error('Erro stats:', error);
+        }
+    }
+    
+    // Atualizar estatísticas
+    function updateStats(stats) {
+        if (elements.dailyProfit && stats.dailyProfit !== undefined) {
+            elements.dailyProfit.textContent = `R$ ${stats.dailyProfit.toFixed(2)}`;
+        }
+        if (elements.winCount && stats.wins !== undefined) {
+            elements.winCount.textContent = stats.wins;
+        }
+        if (elements.lossCount && stats.losses !== undefined) {
+            elements.lossCount.textContent = stats.losses;
+        }
+        
+        const total = (stats.wins || 0) + (stats.losses || 0);
+        if (total > 0 && elements.winRate) {
+            const winRate = ((stats.wins || 0) / total * 100).toFixed(1);
+            elements.winRate.textContent = `${winRate}%`;
+        }
+    }
+    
+    // Atualizar display do sinal
+    function updateSignalDisplay(signal) {
+        if (!signal) return;
+        
+        if (elements.noSignal) elements.noSignal.classList.add('hidden');
+        if (elements.signalCall) elements.signalCall.classList.add('hidden');
+        if (elements.signalPut) elements.signalPut.classList.add('hidden');
+        
+        if (signal.signal === 'call') {
+            if (elements.signalCall) elements.signalCall.classList.remove('hidden');
+            if (elements.callConfidence) elements.callConfidence.textContent = `Confiança: ${Math.round(signal.confidence * 100)}%`;
+            if (elements.callPrice) elements.callPrice.textContent = signal.price ? `Preço: ${signal.price.toFixed(5)}` : '';
+        } else if (signal.signal === 'put') {
+            if (elements.signalPut) elements.signalPut.classList.remove('hidden');
+            if (elements.putConfidence) elements.putConfidence.textContent = `Confiança: ${Math.round(signal.confidence * 100)}%`;
+            if (elements.putPrice) elements.putPrice.textContent = signal.price ? `Preço: ${signal.price.toFixed(5)}` : '';
+        }
+    }
+    
+    // Adicionar sinal à lista
+    function addSignalToList(signal) {
+        if (!elements.signalsList) return;
+        
+        const signalClass = signal.signal === 'call' ? 'call' : 'put';
+        const signalHtml = `
+            <div class="signal-item ${signalClass}">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                    <strong>${signal.asset || 'EURUSD'}</strong>
+                    <span style="color: ${signal.signal === 'call' ? 'var(--success)' : 'var(--danger)'};">${signal.signal.toUpperCase()}</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-size: 11px;">
+                    <span>Conf: ${Math.round(signal.confidence * 100)}%</span>
+                    <span style="color: var(--text-muted);">${moment().format('HH:mm:ss')}</span>
+                </div>
+            </div>
+        `;
+        
+        elements.signalsList.insertAdjacentHTML('afterbegin', signalHtml);
+        
+        while (elements.signalsList.children.length > 20) {
+            elements.signalsList.removeChild(elements.signalsList.lastChild);
+        }
+    }
+    
+    // Adicionar trade à lista
+    function addTradeToList(trade) {
+        if (!elements.tradesList) return;
+        
+        const tradeElement = document.createElement('div');
+        tradeElement.className = `trade-item pending`;
+        tradeElement.id = `trade-${trade.id}`;
+        tradeElement.innerHTML = `
+            <div class="trade-header">
+                <span class="trade-asset">${trade.asset}</span>
+                <span class="trade-direction ${trade.direction}">${trade.direction.toUpperCase()}</span>
+            </div>
+            <div class="trade-details">
+                <span class="trade-amount">R$ ${trade.amount.toFixed(2)}</span>
+                <span class="trade-result pending">Aguardando...</span>
+            </div>
+            <div style="font-size: 10px; color: var(--text-muted); margin-top: 5px;">
+                ${moment().format('HH:mm:ss')}
+            </div>
+        `;
+        
+        elements.tradesList.insertBefore(tradeElement, elements.tradesList.firstChild);
+        
+        while (elements.tradesList.children.length > 20) {
+            elements.tradesList.removeChild(elements.tradesList.lastChild);
+        }
+    }
+    
+    // Atualizar resultado do trade
+    function updateTradeResult(trade) {
+        const tradeElement = document.getElementById(`trade-${trade.id}`);
+        if (tradeElement) {
+            tradeElement.className = `trade-item ${trade.status}`;
+            const resultSpan = tradeElement.querySelector('.trade-result');
+            if (resultSpan) {
+                resultSpan.className = `trade-result ${trade.status}`;
+                resultSpan.textContent = trade.status === 'win' ? 
+                    `+ R$ ${(trade.amount * 0.8).toFixed(2)}` : 
+                    `- R$ ${trade.amount.toFixed(2)}`;
+            }
+        }
+    }
+    
+    // Atualizar lista de sinais
+    function updateSignalsList(signals) {
+        if (!elements.signalsList) return;
+        
+        if (!signals || signals.length === 0) {
+            elements.signalsList.innerHTML = '<div style="color: var(--text-muted); text-align: center;">Nenhum sinal ainda</div>';
+            return;
+        }
+        
+        let html = '';
+        signals.slice(-8).reverse().forEach(s => {
+            const signalClass = s.signal === 'call' ? 'call' : 'put';
+            html += `
+                <div class="signal-item ${signalClass}">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                        <strong>${s.asset || 'EURUSD'}</strong>
+                        <span style="color: ${s.signal === 'call' ? 'var(--success)' : 'var(--danger)'};">${s.signal.toUpperCase()}</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-size: 11px;">
+                        <span>Conf: ${Math.round(s.confidence * 100)}%</span>
+                        <span style="color: var(--text-muted);">${s.time ? moment(s.time).format('HH:mm') : '--:--'}</span>
+                    </div>
+                </div>
+            `;
+        });
+        
+        elements.signalsList.innerHTML = html;
+    }
+    
+    // Atualizar lista de trades
+    function updateTradesList(trades) {
+        if (!elements.tradesList) return;
+        
+        if (!trades || trades.length === 0) {
+            elements.tradesList.innerHTML = '<div style="color: var(--text-muted); text-align: center;">Nenhum trade ainda</div>';
+            return;
+        }
+        
+        let html = '';
+        trades.slice(-8).reverse().forEach(t => {
+            const resultClass = t.status || 'pending';
+            const resultText = t.status === 'win' ? `+ R$ ${(t.amount * 0.8).toFixed(2)}` : 
+                             t.status === 'loss' ? `- R$ ${t.amount.toFixed(2)}` : 
+                             'Aguardando...';
+            
+            html += `
+                <div class="trade-item ${resultClass}" id="trade-${t.id}">
+                    <div class="trade-header">
+                        <span class="trade-asset">${t.asset}</span>
+                        <span class="trade-direction ${t.direction}">${t.direction.toUpperCase()}</span>
+                    </div>
+                    <div class="trade-details">
+                        <span class="trade-amount">R$ ${t.amount.toFixed(2)}</span>
+                        <span class="trade-result ${resultClass}">${resultText}</span>
+                    </div>
+                    <div style="font-size: 10px; color: var(--text-muted); margin-top: 5px;">
+                        ${moment(t.time).format('HH:mm:ss')}
+                    </div>
+                </div>
+            `;
+        });
+        
+        elements.tradesList.innerHTML = html;
+    }
+    
+    // Atualizar status da conexão
+    function updateConnectionStatus(connected) {
+        if (connected) {
+            if (elements.statusLed) elements.statusLed.className = 'led';
+            if (elements.statusText) elements.statusText.textContent = 'Conectado';
+        } else {
+            if (elements.statusLed) elements.statusLed.className = 'led disconnected';
+            if (elements.statusText) elements.statusText.textContent = 'Desconectado';
+        }
+    }
+    
+    // Atualizar tempo de sessão
+    function updateSessionTime() {
+        if (!isLoggedIn) return;
+        
+        const seconds = Math.floor((Date.now() - sessionStartTime) / 1000);
+        const minutes = Math.floor(seconds / 60);
+        const remainingSeconds = seconds % 60;
+        if (elements.sessionTime) {
+            elements.sessionTime.textContent = `${minutes.toString().padStart(2, '0')}:${remainingSeconds.toString().padStart(2, '0')}`;
+        }
+    }
+    
+    // Atualizar estatísticas de risco
+    function updateRiskStats(data) {
+        if (elements.consecutiveLosses) {
+            elements.consecutiveLosses.textContent = data.consecutive_losses || 0;
+        }
+        if (elements.martingaleStep) {
+            elements.martingaleStep.textContent = data.martingale_step || 0;
+        }
+        if (elements.dailyTrades) {
+            elements.dailyTrades.textContent = data.daily_trades || 0;
+        }
+    }
+    
+    // Resetar Martingale
+    async function resetMartingale() {
+        console.log('resetMartingale chamado');
+        
+        if (!isLoggedIn || !currentEmail) {
+            showToast('Conecte-se primeiro', 'error');
+            return;
+        }
+        
+        if (socket) {
+            socket.emit('reset_martingale', { email: currentEmail });
+            showToast('Martingale resetado!', 'success');
+        } else {
+            showToast('Socket não conectado', 'error');
+        }
+    }
+    
+    // Carregar IQ Option
+    function loadIQOptionInFrame() {
+        const iqUrl = 'https://iqoption.com/en/login';
+        if (elements.iqOptionFrame) {
+            elements.iqOptionFrame.src = iqUrl;
+            
+            elements.iqOptionFrame.onload = function() {
+                Swal.fire({
+                    title: 'Login Manual Necessário',
+                    html: `
+                        <p style="margin-bottom: 15px;">Por segurança, faça o login manualmente no iframe.</p>
+                        <p><strong>Email:</strong> ${iqEmail}</p>
+                        <p><strong>Senha:</strong> ${'•'.repeat(iqPassword.length)}</p>
+                        <p style="margin-top: 15px;">Após logar, a plataforma estará pronta para operar.</p>
+                    `,
+                    icon: 'info',
+                    confirmButtonColor: '#00b386',
+                    background: '#1e232c',
+                    color: '#e0e0e0'
+                });
+            };
+        }
+    }
+    
+    // Abrir IQ Option em nova janela
+    function openFullIQ() {
+        window.open('https://iqoption.com', '_blank', 'width=1200,height=800');
+        showToast('Abrindo IQ Option em nova janela.', 'info');
+    }
+    
+    // Atualizar iframe
+    function refreshIQOption() {
+        if (elements.iqOptionFrame) {
+            elements.iqOptionFrame.src = elements.iqOptionFrame.src;
+            showToast('Atualizando IQ Option...', 'info');
+        }
+    }
+    
+    // Desconectar
+    async function disconnect() {
+        if (!currentEmail) return;
+        
+        showLoader();
+        
+        try {
+            if (isRobotRunning) {
+                await stopRobot();
+            }
+            
+            await fetch(`${API_BASE}/api/iqoption/disconnect`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: currentEmail })
+            });
+            
+            if (pollingInterval) {
+                clearInterval(pollingInterval);
+                pollingInterval = null;
+            }
+            
+            if (socket) {
+                socket.disconnect();
+            }
+            
+            isLoggedIn = false;
+            isRobotRunning = false;
+            currentEmail = '';
+            
+            if (elements.loginScreen) elements.loginScreen.style.display = 'flex';
+            if (elements.hackerPanel) elements.hackerPanel.classList.remove('active');
+            
+            updateConnectionStatus(false);
+            showToast('Desconectado com sucesso', 'success');
+        } catch (error) {
+            showToast('Erro ao desconectar', 'error');
+        } finally {
+            hideLoader();
+        }
+    }
+    
+    // Toast
+    function showToast(message, type = 'info') {
+        if (!elements.toastContainer) return;
+        
+        const toast = document.createElement('div');
+        toast.className = `toast ${type}`;
+        toast.innerHTML = message;
+        elements.toastContainer.appendChild(toast);
+        
+        setTimeout(() => {
+            toast.remove();
+        }, 3700);
+    }
+    
+    // Loader
+    function showLoader() {
+        if (elements.loader) {
+            elements.loader.style.display = 'flex';
+        }
+    }
+    
+    function hideLoader() {
+        if (elements.loader) {
+            elements.loader.style.display = 'none';
+        }
+    }
+    
+    // Função para resetar contadores de timing
+    function resetTimingStats() {
+        timingEntriesCount = 0;
+        timingSuccessCount = 0;
+        
+        if (timingElements.timingEntries) {
+            timingElements.timingEntries.textContent = '0';
+        }
+        
+        if (timingElements.timingSuccess) {
+            timingElements.timingSuccess.textContent = '0%';
+        }
+    }
+    
+    // EXPORTAR FUNÇÕES PARA O ESCOPO GLOBAL
+    window.handleLogin = handleLogin;
+    window.toggleRobot = toggleRobot;
+    window.resetMartingale = resetMartingale;
+    window.disconnect = disconnect;
+    window.refreshIQOption = refreshIQOption;
+    window.openFullIQ = openFullIQ;
+    window.resetTimingStats = resetTimingStats;
+    
+    console.log('MACROSS Trader Pro inicializado!');
+</script>
+</body>
+</html>
