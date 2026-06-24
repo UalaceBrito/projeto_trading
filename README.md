@@ -39,3 +39,4 @@ pip install -r requirements.txt
 # Configure credenciais
 cp .env.example .env
 # Edite .env com suas credenciais# projeto_trading
+# projeto_trading
